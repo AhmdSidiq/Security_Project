@@ -20,6 +20,11 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/questionnaire', [QuestionnaireController::class, 'index'])->name('questionnaire');
+Route::post('/questionnaire', [QuestionnaireController::class, 'submitForm'])->name('questionnaire.submit');
+Route::get('/results', [QuestionnaireController::class, 'showResults'])->name('results');
+Route::post('/questionnaire', [QuestionnaireController::class, 'store'])->name('questionnaire.store');
+
 Route::get('/simulation', [SimulationController::class, 'index'])->name('simulation');
+Route::post('/simulation/submit', [SimulationController::class, 'submit'])->name('simulation.submit');
 
 require __DIR__.'/auth.php';
